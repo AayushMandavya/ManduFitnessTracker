@@ -160,12 +160,24 @@ function BottomNav({ tab, setTab }:{ tab:Tab; setTab:(t:Tab)=>void }){
           const Icon = it.icon; const active = tab===it.key;
           return (
             <button key={it.key} onClick={()=>setTab(it.key)} className="relative flex flex-col items-center gap-1 px-3 py-3 text-[13px]">
-              {active && (
-                <motion.span layoutId="navActivePill" className="absolute inset-1 rounded-2xl"
-                  style={{ background:"linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08))", backdropFilter:"blur(8px)", WebkitBackdropFilter:"blur(8px)", boxShadow:"0 10px 28px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.14)", pointerEvents:"none" }}
-                  transition={{ type:"spring", stiffness:500, damping:40 }}
-                />
-              )}
+     {active && (
+  <motion.div
+    layoutId="navActivePill"
+    style={{
+      position: "absolute",
+      inset: 4,
+      borderRadius: 16,
+      background:
+        "linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08))",
+      backdropFilter: "blur(8px)",
+      WebkitBackdropFilter: "blur(8px)",
+      boxShadow:
+        "0 10px 28px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.14)",
+      pointerEvents: "none",
+    }}
+    transition={{ type: "spring", stiffness: 500, damping: 40 }}
+  />
+)}
               <Icon className={active? "w-6 h-6 text-white":"w-6 h-6 text-neutral-300"} />
               <span className={active? "text-white":"text-neutral-300"}>{it.label}</span>
             </button>
