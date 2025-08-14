@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #0ea5e9;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+.glass-nav {
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card { @apply rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 shadow; }
+.title { @apply font-semibold text-neutral-100; }
+.input { @apply rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-neutral-100 w-full; }
+.select { @apply rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-neutral-100; }
+.btn { @apply rounded-xl border border-neutral-700 px-3 py-2 text-neutral-100; }
+.btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+.hstack { display:flex; gap:.5rem; align-items:center; }
+.tabular { font-variant-numeric: tabular-nums; }
